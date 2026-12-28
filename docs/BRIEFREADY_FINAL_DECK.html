@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BriefReady — Complete Final Presentation Deck (Print / Save as PDF)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background: #102024; font-family: "Inter", sans-serif; padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+      .toolbar { position: sticky; top: 12px; z-index: 50; background: #19343A; color: #F2EEE5; border: 1px solid #30555E; padding: 10px 18px; border-radius: 99px; display: flex; align-items: center; gap: 14px; font-size: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+      .toolbar button { background: #C98B68; color: #112428; border: 0; border-radius: 99px; padding: 6px 14px; font-weight: 700; cursor: pointer; font-size: 12px; }
+      .slide { width: 1280px; height: 720px; padding: 52px 62px 36px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 6px; box-shadow: 0 28px 70px rgba(0,0,0,.4); overflow: hidden; page-break-after: always; }
+      .dark { background: #19343A; color: #F2EEE5; }
+      .light { background: #F2EEE5; color: #19343A; }
+      .kicker { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; opacity: .78; }
+      .copper { color: #C98B68; }
+      h1 { font-family: "Manrope", sans-serif; font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; }
+      .h-xl { font-size: 62px; }
+      .h-lg { font-size: 40px; margin-top: 8px; }
+      .sub { font-size: 17px; line-height: 1.55; max-width: 720px; opacity: .88; margin-top: 16px; }
+      .rule { width: 72px; height: 3px; background: #C98B68; margin: 22px 0; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; margin-top: 24px; align-items: stretch; }
+      .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; margin-top: 24px; }
+      .card { border-radius: 12px; padding: 24px; border: 1px solid #DFD9CC; background: #FFFFFF; color: #25282B; }
+      .card-dark { border-radius: 12px; padding: 22px; border: 1px solid #30555E; background: #204047; color: #F2EEE5; }
+      .card h3, .card-dark h3 { font-family: "Manrope", sans-serif; font-size: 18px; margin-bottom: 10px; }
+      .card p, .card-dark p, .card li, .card-dark li { font-size: 13.5px; line-height: 1.55; }
+      ul.clean { list-style: none; display: grid; gap: 9px; margin-top: 8px; }
+      ul.clean li::before { content: "• "; color: #C98B68; font-weight: 700; }
+      .foot { display: flex; justify-content: space-between; align-items: center; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .12em; opacity: .65; border-top: 1px solid currentColor; padding-top: 12px; margin-top: 18px; }
+      .shot { background: #fff; border: 1px solid #DFD9CC; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+      .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+      .shot-bar { background: #19343A; color: #F2EEE5; font-family: "IBM Plex Mono", monospace; font-size: 10px; padding: 8px 12px; display: flex; justify-content: space-between; }
+      table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+      th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid #DFD9CC; }
+      .dark th, .dark td { border-bottom-color: #30555E; }
+      th { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .12em; color: #C98B68; }
+      @media print {
+        @page { size: 1280px 720px; margin: 0; }
+        body { padding: 0; gap: 0; background: #19343A; }
+        .toolbar { display: none; }
+        .slide { box-shadow: none; border-radius: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <span><strong>BriefReady Final Deck (12 Slides)</strong> · Team CodeCaines</span>
+      <button onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <!-- SLIDE 1 -->
+    <section class="slide dark">
+      <div class="kicker">Round 3 Final Submission &nbsp;·&nbsp; Team CodeCaines</div>
+      <div>
+        <h1 class="h-xl">BRIEFREADY</h1>
+        <div class="rule"></div>
+        <h2 style="font-family:Manrope;font-size:28px;font-weight:600;color:#FAF8F3">Transforming Complexity into Clarity.</h2>
+        <p class="sub">An evidence-backed AI requirement intelligence platform that turns vague client requests into structured, editable, sign-off-ready project briefs — without fabricating assumptions.</p>
+        <p style="margin-top:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8CA6A0">Sharan Krishna SS · R Mohammed Aariz Dhayan · A R Mohamed Arshad · A Arya</p>
+      </div>
+      <div class="foot"><span>BRIEFREADY · LIVE BUILD</span><span>github.com/sssharankrishna-ops/BriefReady</span><span>01 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide light">
+      <div>
+        <div class="kicker">02 — The Problem</div>
+        <h1 class="h-lg">The Cost of Unclear Requirements</h1>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Real-World Pain</h3>
+          <ul class="clean">
+            <li>Freelancers and small teams receive requests via email/chat lacking pages, features, content owners, deadlines, or acceptance criteria.</li>
+            <li>Guessing missing details leads to mismatched expectations, scope creep, and unpaid revisions.</li>
+            <li>Generic AI summarisers silently invent answers instead of exposing uncertainty.</li>
+          </ul>
+        </div>
+        <div class="card-dark">
+          <div class="kicker copper">Example Client Request</div>
+          <h3 style="font-size:30px;margin:16px 0">“Build a modern website quickly.”</h3>
+          <ul class="clean" style="color:#C8D7D3">
+            <li>What does “modern” mean visually?</li>
+            <li>How many pages & features are included?</li>
+            <li>Who provides copy, logos & images?</li>
+            <li>What firm date does “quickly” mean?</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot"><span>BRIEFREADY</span><span>CLARITY BEFORE EXECUTION</span><span>02 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide dark">
+      <div>
+        <div class="kicker">03 — Solution & Core Promise</div>
+        <h1 class="h-lg">Evidence-Backed Requirement Intelligence</h1>
+      </div>
+      <div class="grid3">
+        <div class="card-dark" style="border-top:4px solid #8CA6A0">
+          <h3>CONFIRMED</h3>
+          <p>Explicitly stated in the original request with a verbatim quote verified character-by-character.</p>
+        </div>
+        <div class="card-dark" style="border-top:4px solid #C98B68">
+          <h3>UNCLEAR</h3>
+          <p>Subjective or incomplete wording (“modern”, “simple”, “ASAP”) flagged with clarification hints.</p>
+        </div>
+        <div class="card-dark" style="border-top:4px solid #C9645F">
+          <h3>MISSING</h3>
+          <p>Unaddressed brief dimensions marked “To be confirmed” — never silently invented as fact.</p>
+        </div>
+      </div>
+      <p class="sub" style="margin-top:0;font-size:15px">Principle: <strong>BriefReady never silently converts assumptions into confirmed requirements.</strong></p>
+      <div class="foot"><span>BRIEFREADY</span><span>ZERO HALLUCINATIONS</span><span>03 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide light">
+      <div>
+        <div class="kicker">04 — End-to-End Workflow</div>
+        <h1 class="h-lg">From Messy Message to Sign-Off Ready</h1>
+      </div>
+      <div class="grid3">
+        <div class="card"><div class="kicker copper">01 · Input</div><h3>Paste or Upload</h3><p>Single chat/email paste or .txt/.md/.eml file upload with email quote stripping.</p></div>
+        <div class="card"><div class="kicker copper">02 · Analyse</div><h3>6-Layer Engine</h3><p>Deterministic NLP rules + optional Gemini Interactions API with L3 quote verification.</p></div>
+        <div class="card"><div class="kicker copper">03 · Inspect</div><h3>Source Highlighting</h3><p>Click any requirement or conflict quote to locate it inside the verbatim original text.</p></div>
+        <div class="card"><div class="kicker copper">04 · Edit</div><h3>Brief Studio</h3><p>Inline-editable project brief + deliverables checklist with per-section copy buttons.</p></div>
+        <div class="card"><div class="kicker copper">05 · Clarify</div><h3>Close the Loop</h3><p>Copy P1/P2/P3 questions (Email/Chat/Plain), then paste client replies to re-analyse.</p></div>
+        <div class="card"><div class="kicker copper">06 · Export</div><h3>Ship Cleanly</h3><p>Download Markdown (.md), Plain Text (.txt), JSON (.json), or Print / Save PDF.</p></div>
+      </div>
+      <div class="foot"><span>BRIEFREADY</span><span>COMPLETE WORKFLOW</span><span>04 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide dark">
+      <div>
+        <div class="kicker">05 — 6-Layer Intelligence Engine</div>
+        <h1 class="h-lg">Understanding More Than Just Words</h1>
+      </div>
+      <div class="grid3">
+        <div class="card-dark"><div class="kicker copper">L1</div><h3>Requirement Extraction</h3><p>Deliverables, features, constraints, timelines, budgets & ownership with negation guard.</p></div>
+        <div class="card-dark"><div class="kicker copper">L2</div><h3>Ambiguity Intelligence</h3><p>35+ subjective expressions flagged with offsets, reasons & clarification hints.</p></div>
+        <div class="card-dark"><div class="kicker copper">L3</div><h3>Evidence Validation</h3><p>Checks verbatim substring match; unverified AI claims downgrade Confirmed → Unclear.</p></div>
+        <div class="card-dark"><div class="kicker copper">L4</div><h3>Contradiction Detection</h3><p>9 conflict patterns + AI subtle conflict pass, each citing Quote A and Quote B.</p></div>
+        <div class="card-dark"><div class="kicker copper">L5</div><h3>Completeness Audit</h3><p>Tracks 10 essential brief dimensions; surfaces unaddressed gaps transparently.</p></div>
+        <div class="card-dark"><div class="kicker copper">L6</div><h3>Risk Intelligence</h3><p>High/Medium/Low risks across conflicts, schedule, ownership, security & revisions.</p></div>
+      </div>
+      <div class="foot"><span>BRIEFREADY</span><span>L1–L6 PIPELINE</span><span>05 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide light">
+      <div>
+        <div class="kicker">06 — Three Signature Innovations</div>
+        <h1 class="h-lg">Beyond Conventional AI Summarisation</h1>
+      </div>
+      <div class="grid3">
+        <div class="card">
+          <div class="kicker copper">Innovation 01</div>
+          <h3>Contradiction Detection</h3>
+          <p>Flags conflicting instructions (offline-only vs Stripe online payments, static vs login/admin) with dual clickable verbatim quotes.</p>
+        </div>
+        <div class="card">
+          <div class="kicker copper">Innovation 02</div>
+          <h3>Change Impact Analyzer</h3>
+          <p>Diffs revised requests against the baseline brief: Added, Removed & Modified deltas, before/after quotes, Clarity Delta & new conflicts.</p>
+        </div>
+        <div class="card">
+          <div class="kicker copper">Innovation 03</div>
+          <h3>Definition of Done</h3>
+          <p>Generates checkable Given / When / Then acceptance criteria strictly from Confirmed items (0 fabricated tests for vague inputs).</p>
+        </div>
+      </div>
+      <div class="foot"><span>BRIEFREADY</span><span>THREE DIFFERENTIATORS</span><span>06 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide dark">
+      <div>
+        <div class="kicker">07 — Technical Architecture</div>
+        <h1 class="h-lg">Shared-Engine Full-Stack Design</h1>
+      </div>
+      <table>
+        <thead><tr><th>Layer</th><th>Stack Delivered</th><th>Key Decision</th></tr></thead>
+        <tbody>
+          <tr><td>Frontend</td><td>React 19 · Vite 6 · Tailwind v4 · TypeScript</td><td>Enterprise layered UI (Midnight Teal × Muted Copper × Warm Ivory).</td></tr>
+          <tr><td>Shared Engine</td><td>Single TypeScript 6-layer pipeline</td><td>Runs identically in browser (offline) and Node server (zero duplication).</td></tr>
+          <tr><td>Backend API</td><td>Node.js 24 · Express 5 · Zod v4</td><td>Zero Python runtime dependency; strict schemas, rate limit, atomic writes.</td></tr>
+          <tr><td>Live AI</td><td>Gemini Interactions API + model cascade</td><td>gemini-3.5-flash-lite → 3.1-flash-lite → 4-hydrogen (~5s live verified).</td></tr>
+          <tr><td>Deployment</td><td>render.yaml & vercel.json</td><td>1-click Render full-stack (with --include=dev fix) or static Vercel SPA.</td></tr>
+        </tbody>
+      </table>
+      <div class="foot"><span>BRIEFREADY</span><span>PRODUCTION ARCHITECTURE</span><span>07 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 8 (REAL SCREENSHOTS) -->
+    <section class="slide light">
+      <div>
+        <div class="kicker">08 — Live Product Experience</div>
+        <h1 class="h-lg">One Workspace. Complete Project Clarity.</h1>
+      </div>
+      <div class="grid2" style="gap:18px;margin-top:18px">
+        <div class="shot"><div class="shot-bar"><span>OVERVIEW · 1440PX</span><span class="copper">LIVE BUILD</span></div><img src="screenshots/overview-desktop.png" alt="Overview Screenshot" /></div>
+        <div class="shot"><div class="shot-bar"><span>EVIDENCE EXPLORER · GEMINI</span><span class="copper">HYBRID AI</span></div><img src="screenshots/evidence-hybrid-ai.png" alt="Evidence Explorer Screenshot" /></div>
+      </div>
+      <div class="foot"><span>BRIEFREADY</span><span>REAL SCREENSHOTS · ZERO PLACEHOLDERS</span><span>08 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 9 (TESTING & RELIABILITY) -->
+    <section class="slide dark">
+      <div>
+        <div class="kicker">09 — Testing & Reliability Evidence</div>
+        <h1 class="h-lg">Verified End to End</h1>
+      </div>
+      <div class="grid3">
+        <div class="card-dark"><h3 style="font-size:38px;color:#C98B68">14 / 14</h3><p>Automated Vitest tests passing (quotes, negation guard, DoD separation, AI sync, TXT/MD export, Zod v4).</p></div>
+        <div class="card-dark"><h3 style="font-size:38px;color:#8CA6A0">0</h3><p>Production npm vulnerabilities after upgrading to Zod 4.6.7 (GHSA-mrhx-c7xc-m3w5 patched).</p></div>
+        <div class="card-dark"><h3 style="font-size:38px;color:#FAF8F3">~5.0s</h3><p>Live Gemini Interactions API response with 100% L3 verbatim quote verification & full downstream sync.</p></div>
+      </div>
+      <p class="sub" style="margin-top:0;font-size:14px">Also verified: Desktop (1440×900) & Mobile (390×844) QA with 0 console errors, 400 validation checks, malformed JSON safety, invalid-key fallback warning, and clean server logs.</p>
+      <div class="foot"><span>BRIEFREADY</span><span>QA & RELIABILITY</span><span>09 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 10 (SECURITY & RESPONSIBLE AI) -->
+    <section class="slide light">
+      <div>
+        <div class="kicker">10 — Privacy, Security & Responsible AI</div>
+        <h1 class="h-lg">Intelligence With Accountability</h1>
+      </div>
+      <div class="grid2">
+        <div class="card"><h3>Evidence & Human Oversight</h3><ul class="clean"><li>Verbatim L3 quote verification on both rule and LLM outputs.</li><li>Human-in-the-loop status overrides & inline editing.</li><li>Briefs are drafts, never binding agreements.</li><li>Honest disclosure of AI fallback or deterministic mode.</li></ul></div>
+        <div class="card"><h3>Privacy, Security & Accessibility</h3><ul class="clean"><li>API keys kept strictly server-side in env vars (.env gitignored).</li><li>Zod v4 input/output schemas, rate limiting, security headers.</li><li>Explicit Save & in-app destructive confirmation dialogs.</li><li>WCAG AA contrast, keyboard focus rings, Escape handling.</li></ul></div>
+      </div>
+      <div class="foot"><span>BRIEFREADY</span><span>RESPONSIBLE DESIGN</span><span>10 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 11 (LIMITATIONS & ROADMAP) -->
+    <section class="slide dark">
+      <div>
+        <div class="kicker">11 — Known Limitations & Roadmap</div>
+        <h1 class="h-lg">Honest Scope & Next Steps</h1>
+      </div>
+      <div class="grid2">
+        <div class="card-dark"><h3>Current Limitations</h3><ul class="clean"><li>Text-based requests (.txt/.md/.eml); PDF/voice intake planned.</li><li>Single-user localStorage / optional JSON store (no multi-user auth yet).</li><li>Qualitative change impact (High/Med/Low) rather than dollar pricing.</li></ul></div>
+        <div class="card-dark"><h3>Future Roadmap</h3><ul class="clean"><li>PostgreSQL / Supabase persistence with shared team workspaces.</li><li>Shareable client reply link turning TBC fields into Confirmed.</li><li>Branded PDF/DOCX proposal templates & Jira/Linear/Notion export.</li></ul></div>
+      </div>
+      <div class="foot"><span>BRIEFREADY</span><span>ROADMAP</span><span>11 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 12 (CREDITS & THANK YOU) -->
+    <section class="slide light">
+      <div class="kicker">12 — Team CodeCaines</div>
+      <div>
+        <h1 class="h-xl" style="font-size:56px">THANK YOU.</h1>
+        <div class="rule"></div>
+        <p class="sub" style="color:#3F4449">Sharan Krishna SS · R Mohammed Aariz Dhayan · A R Mohamed Arshad · A Arya</p>
+        <p style="margin-top:16px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#19343A">Source: https://github.com/sssharankrishna-ops/BriefReady</p>
+      </div>
+      <div class="foot"><span>BRIEFREADY · DEFINE BETTER. BUILD SMARTER.</span><span>FULL DISCLOSURES IN docs/</span><span>12 / 12</span></div>
+    </section>
+  </body>
+</html>

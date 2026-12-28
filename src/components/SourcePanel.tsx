@@ -148,7 +148,7 @@ export function SourcePanel({ analysis, activeHighlight, compact = false }: Sour
       </div>
 
       <div
-        className={`overflow-y-auto px-4 py-4 font-mono text-[12.5px] leading-relaxed whitespace-pre-wrap text-[#25282B] ${
+        className={`overflow-y-auto overflow-x-hidden px-4 py-4 font-mono text-[12.5px] leading-relaxed whitespace-pre-wrap break-words text-[#25282B] ${
           compact ? 'max-h-[260px]' : 'max-h-[calc(100vh-280px)] min-h-[220px]'
         }`}
       >

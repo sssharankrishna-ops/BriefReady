@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
+  Copy,
   GitCompare,
   Loader2,
   MinusCircle,
@@ -19,10 +20,10 @@ interface ChangeImpactTabProps {
 }
 
 export function ChangeImpactTab({ analysis, suggestedRevised }: ChangeImpactTabProps) {
-  const defaultRev =
-    suggestedRevised ||
-    SAMPLE_REQUESTS.find((s) => s.text.trim() === analysis.originalRequest.trim())?.revisedText ||
-    '';
+  const matchedSample = SAMPLE_REQUESTS.find(
+    (s) => s.text.trim() === analysis.originalRequest.trim(),
+  );
+  const defaultRev = suggestedRevised || matchedSample?.revisedText || '';
 
   const [revisedText, setRevisedText] = useState(defaultRev);
   const [report, setReport] = useState<ChangeImpactReport | null>(null);
@@ -32,7 +33,9 @@ export function ChangeImpactTab({ analysis, suggestedRevised }: ChangeImpactTabP
   const handleCompare = async (e?: React.FormEvent) => {
     e?.preventDefault();
     if (!revisedText.trim()) {
-      setError('Paste a revised client message to detect scope changes.');
+      setError(
+        'Revised request is empty. Click "Copy baseline to edit" above to start from your current request, or paste the client’s updated wording.',
+      );
       return;
     }
     setError(null);
@@ -47,10 +50,15 @@ export function ChangeImpactTab({ analysis, suggestedRevised }: ChangeImpactTabP
     }
   };
 
+  const handleCopyBaseline = () => {
+    setRevisedText(analysis.originalRequest);
+    setError(null);
+  };
+
   const handleLoadDemoRevision = () => {
-    const sample = SAMPLE_REQUESTS.find((s) => s.id === 'ecommerce-email');
-    if (sample?.revisedText) {
-      setRevisedText(sample.revisedText);
+    if (matchedSample?.revisedText) {
+      setRevisedText(matchedSample.revisedText);
+      setError(null);
     }
   };
 
@@ -59,65 +67,102 @@ export function ChangeImpactTab({ analysis, suggestedRevised }: ChangeImpactTabP
       <section className="br-surface-card p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <GitCompare className="h-4 w-4 text-[#C2845E]" aria-hidden="true" />
-            <h3 className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#466C74] uppercase">
+            <GitCompare className="h-4 w-4 text-[#C98B68]" aria-hidden="true" />
+            <h3 className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#19343A] uppercase">
               Innovation 02 · Change Impact Analyzer
             </h3>
           </div>
-          {!defaultRev && (
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={handleLoadDemoRevision}
-              className="cursor-pointer rounded border border-[#D8D0C3] bg-[#FAF8F5] px-2.5 py-1 text-[11px] font-medium text-[#466C74] hover:border-[#C2845E]"
+              onClick={handleCopyBaseline}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#D8D0C0] bg-[#FAF8F3] px-2.5 py-1 text-[11px] font-semibold text-[#19343A] transition hover:border-[#C98B68]"
             >
-              Load demo revision
+              <Copy className="h-3 w-3 text-[#C98B68]" />
+              Copy baseline to edit
             </button>
-          )}
+            {matchedSample?.revisedText && (
+              <button
+                type="button"
+                onClick={handleLoadDemoRevision}
+                className="cursor-pointer rounded-lg border border-[#C8D7D3] bg-[#E8EFED] px-2.5 py-1 text-[11px] font-semibold text-[#19343A] transition hover:border-[#1D544A]"
+              >
+                Load sample revision
+              </button>
+            )}
+          </div>
         </div>
 
-        <p className="mb-4 text-xs leading-relaxed text-[#5B544C]">
-          Paste a follow-up message or revised request from the client. BriefReady diffs it against
-          the baseline brief to surface <strong className="text-[#162E34]">added</strong>,{' '}
-          <strong className="text-[#162E34]">removed</strong>, and{' '}
-          <strong className="text-[#162E34]">modified</strong> requirements — plus any newly
+        <p className="mb-4 text-xs leading-relaxed text-[#63686E]">
+          Paste a follow-up message or revised request from the client (or click{' '}
+          <strong className="text-[#19343A]">Copy baseline to edit</strong> and modify a few
+          lines). BriefReady diffs it against the baseline to surface{' '}
+          <strong className="text-[#19343A]">added</strong>,{' '}
+          <strong className="text-[#19343A]">removed</strong>, and{' '}
+          <strong className="text-[#19343A]">modified</strong> requirements — plus any newly
           introduced contradictions.
         </p>
 
         <form onSubmit={handleCompare} className="space-y-3">
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
             <div>
-              <label className="mb-1 block font-mono text-[10px] font-semibold tracking-[0.12em] text-[#787066] uppercase">
+              <label className="mb-1 block font-mono text-[10px] font-semibold tracking-[0.12em] text-[#63686E] uppercase">
                 Baseline Request (Read-only)
               </label>
-              <div className="h-44 overflow-y-auto rounded-lg border border-[#E2DCD2] bg-[#FAF8F5] p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-[#4F4842]">
+              <div className="h-48 overflow-y-auto overflow-x-hidden rounded-lg border border-[#DFD9CC] bg-[#FAF8F3] p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap break-words text-[#3F4449]">
                 {analysis.originalRequest}
               </div>
             </div>
 
             <div>
-              <label
-                htmlFor="revised-request-input"
-                className="mb-1 block font-mono text-[10px] font-semibold tracking-[0.12em] text-[#466C74] uppercase"
-              >
-                Revised Client Request
-              </label>
+              <div className="mb-1 flex items-center justify-between">
+                <label
+                  htmlFor="revised-request-input"
+                  className="font-mono text-[10px] font-semibold tracking-[0.12em] text-[#19343A] uppercase"
+                >
+                  Revised Client Request
+                </label>
+                <span className="font-mono text-[10px] text-[#63686E]">
+                  {revisedText.trim().length} chars
+                </span>
+              </div>
               <textarea
                 id="revised-request-input"
                 value={revisedText}
-                onChange={(e) => setRevisedText(e.target.value)}
-                placeholder="Paste the client's updated request here (e.g., adding an administrator dashboard or removing guest checkout)…"
-                className="h-44 w-full resize-none rounded-lg border border-[#D8D0C3] bg-white p-3 font-mono text-xs leading-relaxed text-[#162E34] focus:border-[#C2845E] focus:outline-none"
+                onChange={(e) => {
+                  setRevisedText(e.target.value);
+                  if (error) setError(null);
+                }}
+                placeholder="Paste the client's updated request here, or click 'Copy baseline to edit' above to tweak the original text…"
+                className="h-48 w-full resize-none rounded-lg border border-[#D8D0C0] bg-white p-3 font-mono text-xs leading-relaxed text-[#25282B] focus:border-[#C98B68] focus:outline-none"
               />
             </div>
           </div>
 
-          {error && <p className="text-xs font-medium text-[#8F2D2D]">{error}</p>}
+          {error && (
+            <div
+              role="alert"
+              className="flex items-start gap-2 rounded-lg border border-[#ECC2BF] bg-[#FCECEB] px-3.5 py-2.5 text-xs text-[#8F2D2D]"
+            >
+              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
 
-          <div className="flex justify-end">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] text-[#63686E]">
+              {revisedText.trim()
+                ? 'Ready to compare baseline vs revised wording.'
+                : 'Tip: Click "Copy baseline to edit" to simulate a scope change on this request.'}
+            </span>
             <button
               type="submit"
-              disabled={loading || !revisedText.trim()}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#162E34] px-5 py-2.5 text-xs font-semibold text-[#FAF8F5] transition hover:bg-[#1F3F47] disabled:opacity-50"
+              disabled={loading}
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-semibold transition ${
+                revisedText.trim()
+                  ? 'bg-[#19343A] text-[#FAF8F3] hover:bg-[#234850]'
+                  : 'border border-[#D8D0C0] bg-[#EBE5D9] text-[#3F4449] hover:border-[#C98B68]'
+              } disabled:opacity-60`}
             >
               {loading ? (
                 <>
@@ -127,7 +172,7 @@ export function ChangeImpactTab({ analysis, suggestedRevised }: ChangeImpactTabP
               ) : (
                 <>
                   Analyse Change Impact
-                  <ArrowRight className="h-3.5 w-3.5 text-[#D19773]" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#C98B68]" />
                 </>
               )}
             </button>
@@ -137,11 +182,10 @@ export function ChangeImpactTab({ analysis, suggestedRevised }: ChangeImpactTabP
 
       {report && (
         <div className="space-y-4">
-          {/* Summary KPI strip */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="br-surface-card p-4">
-              <p className="font-mono text-[10px] font-semibold text-[#1F5E52] uppercase">Added</p>
-              <p className="mt-1 font-display text-2xl font-bold text-[#1F5E52]">
+              <p className="font-mono text-[10px] font-semibold text-[#1D544A] uppercase">Added</p>
+              <p className="mt-1 font-display text-2xl font-bold text-[#1D544A]">
                 +{report.addedCount}
               </p>
             </div>
@@ -154,36 +198,36 @@ export function ChangeImpactTab({ analysis, suggestedRevised }: ChangeImpactTabP
               </p>
             </div>
             <div className="br-surface-card p-4">
-              <p className="font-mono text-[10px] font-semibold text-[#8A4E16] uppercase">
+              <p className="font-mono text-[10px] font-semibold text-[#874B1B] uppercase">
                 Modified
               </p>
-              <p className="mt-1 font-display text-2xl font-bold text-[#8A4E16]">
+              <p className="mt-1 font-display text-2xl font-bold text-[#874B1B]">
                 ~{report.modifiedCount}
               </p>
             </div>
             <div className="br-surface-card p-4">
-              <p className="font-mono text-[10px] font-semibold text-[#466C74] uppercase">
+              <p className="font-mono text-[10px] font-semibold text-[#6B8B84] uppercase">
                 Clarity Delta
               </p>
               <p
                 className={`mt-1 font-display text-2xl font-bold ${
-                  report.clarityDelta >= 0 ? 'text-[#1F5E52]' : 'text-[#8F2D2D]'
+                  report.clarityDelta >= 0 ? 'text-[#1D544A]' : 'text-[#8F2D2D]'
                 }`}
               >
                 {report.clarityDelta >= 0 ? `+${report.clarityDelta}` : report.clarityDelta}
               </p>
-              <p className="font-mono text-[10px] text-[#787066]">
+              <p className="font-mono text-[10px] text-[#63686E]">
                 {report.clarityBefore} → {report.clarityAfter}/100
               </p>
             </div>
           </div>
 
-          <div className="br-surface-dark flex flex-wrap items-center justify-between gap-3 p-4 text-[#FAF8F5]">
+          <div className="br-surface-dark flex flex-wrap items-center justify-between gap-3 p-4 text-[#F2EEE5]">
             <div className="min-w-0 flex-1">
-              <p className="font-mono text-[10px] tracking-[0.12em] text-[#D19773] uppercase">
+              <p className="font-mono text-[10px] tracking-[0.12em] text-[#C98B68] uppercase">
                 Change Control Recommendation
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#DCE6E8]">{report.recommendation}</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#E6ECEA]">{report.recommendation}</p>
             </div>
             <SeverityBadge severity={report.overallRisk} />
           </div>
@@ -204,16 +248,15 @@ export function ChangeImpactTab({ analysis, suggestedRevised }: ChangeImpactTabP
             </div>
           )}
 
-          {/* Delta cards */}
           <section className="br-surface-card overflow-hidden">
-            <div className="border-b border-[#EAE4DA] bg-[#FAF8F5] px-5 py-3">
-              <h4 className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#466C74] uppercase">
+            <div className="border-b border-[#E7E1D4] bg-[#FAF8F3] px-5 py-3">
+              <h4 className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#6B8B84] uppercase">
                 Detected Requirement Deltas ({report.changes.length})
               </h4>
             </div>
-            <div className="divide-y divide-[#EAE4DA]">
+            <div className="divide-y divide-[#E7E1D4]">
               {report.changes.length === 0 ? (
-                <p className="px-5 py-6 text-center text-xs text-[#787066]">
+                <p className="px-5 py-6 text-center text-xs text-[#63686E]">
                   No material requirement changes detected between the two versions.
                 </p>
               ) : (
@@ -226,10 +269,10 @@ export function ChangeImpactTab({ analysis, suggestedRevised }: ChangeImpactTabP
                         : RefreshCw;
                   const tone =
                     chg.changeType === 'Added'
-                      ? 'text-[#1F5E52] bg-[#E6F2EE] border-[#B8DDD3]'
+                      ? 'text-[#1D544A] bg-[#E8EFED] border-[#C8D7D3]'
                       : chg.changeType === 'Removed'
                         ? 'text-[#8F2D2D] bg-[#FCECEB] border-[#ECC2BF]'
-                        : 'text-[#8A4E16] bg-[#FDF1E4] border-[#EBC9A7]';
+                        : 'text-[#874B1B] bg-[#FAF0E6] border-[#E7C2A2]';
                   return (
                     <article key={chg.id} className="px-5 py-4">
                       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -240,18 +283,18 @@ export function ChangeImpactTab({ analysis, suggestedRevised }: ChangeImpactTabP
                             <Icon className="h-3 w-3" />
                             {chg.changeType}
                           </span>
-                          <h5 className="text-sm font-bold text-[#162E34]">{chg.title}</h5>
+                          <h5 className="text-sm font-bold text-[#19343A]">{chg.title}</h5>
                         </div>
                         <SeverityBadge severity={chg.scopeImpact} />
                       </div>
 
-                      <p className="mt-2 text-xs leading-relaxed text-[#5B544C]">
+                      <p className="mt-2 text-xs leading-relaxed text-[#63686E]">
                         {chg.impactNote}
                       </p>
 
                       <div className="mt-2.5 grid grid-cols-1 gap-2 md:grid-cols-2">
                         {chg.previousQuote && (
-                          <div className="rounded border border-[#ECC2BF] bg-[#FCF7F6] px-3 py-2 font-mono text-[11px] text-[#6A2B2B]">
+                          <div className="rounded border border-[#ECC2BF] bg-[#FCF7F6] px-3 py-2 font-mono text-[11px] break-words text-[#6A2B2B]">
                             <span className="block text-[9px] font-semibold uppercase opacity-75">
                               Before
                             </span>
@@ -259,7 +302,7 @@ export function ChangeImpactTab({ analysis, suggestedRevised }: ChangeImpactTabP
                           </div>
                         )}
                         {chg.revisedQuote && (
-                          <div className="rounded border border-[#B8DDD3] bg-[#F4FAF8] px-3 py-2 font-mono text-[11px] text-[#1A4D43]">
+                          <div className="rounded border border-[#C8D7D3] bg-[#F2F7F5] px-3 py-2 font-mono text-[11px] break-words text-[#1D544A]">
                             <span className="block text-[9px] font-semibold uppercase opacity-75">
                               After
                             </span>

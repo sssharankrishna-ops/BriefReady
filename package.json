@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "description": "BriefReady — Evidence-backed requirement intelligence platform by Team CodeCaines",
   "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "dev": "vite",
     "dev:api": "node --watch server/index.mjs",

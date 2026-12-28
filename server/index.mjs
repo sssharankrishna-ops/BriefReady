@@ -37,6 +37,7 @@ const DATA_PATH = path.resolve(
 );
 
 const PORT = Number(process.env.PORT || 8787);
+const HOST = process.env.HOST || '0.0.0.0';
 const LLM_PROVIDER_PREF = (process.env.LLM_PROVIDER || 'auto').trim().toLowerCase();
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY?.trim() || '';
 const GEMINI_MODEL = (process.env.GEMINI_MODEL || process.env.LLM_MODEL || 'gemini-3.5-flash-lite').trim();
@@ -775,9 +776,9 @@ app.use((err, _req, res, _next) => {
   }
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, HOST, () => {
   console.log(
-    `BriefReady API running at http://localhost:${PORT} (LLM: ${
+    `BriefReady API running at http://${HOST}:${PORT} (LLM: ${
       ACTIVE_PROVIDER ? `${ACTIVE_PROVIDER} · ${ACTIVE_MODEL}` : 'not configured — deterministic mode'
     })`,
   );
