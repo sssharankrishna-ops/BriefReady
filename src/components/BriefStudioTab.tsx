@@ -157,61 +157,72 @@ export function BriefStudioTab({
         <p>{brief.assumptionsGuardrail}</p>
       </div>
 
-      {/* Requirement Classification Snapshot */}
-      <section className="grid grid-cols-1 gap-3 md:grid-cols-3">
-        {[
-          {
-            key: 'confirmed-list',
-            title: `Confirmed (${confirmedReqs.length})`,
-            tone: 'border-[#C8D7D3] bg-[#E8EFED]/60 text-[#1D544A]',
-            items: confirmedReqs.map((r) => `${r.id}: ${r.title}`),
-          },
-          {
-            key: 'unclear-list',
-            title: `Unclear (${unclearReqs.length})`,
-            tone: 'border-[#E7C2A2] bg-[#FAF0E6]/70 text-[#874B1B]',
-            items: unclearReqs.map((r) => `${r.id}: ${r.title}`),
-          },
-          {
-            key: 'missing-list',
-            title: `Missing (${missingReqs.length})`,
-            tone: 'border-[#ECC2BF] bg-[#FCECEB]/70 text-[#8F2D2D]',
-            items: missingReqs.map((r) => `${r.id}: ${r.title}`),
-          },
-        ].map((box) => (
-          <div key={box.key} className={`rounded-xl border p-3.5 ${box.tone}`}>
-            <div className="mb-2 flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] font-semibold tracking-[0.12em] uppercase">
-                {box.title}
-              </span>
-              <button
-                type="button"
-                onClick={() =>
-                  handleCopySection(
-                    box.key,
-                    box.title,
-                    box.items.length > 0 ? box.items.join('\n') : 'None',
-                  )
-                }
-                aria-label={`Copy ${box.title}`}
-                className="cursor-pointer rounded p-1 opacity-75 transition hover:bg-white/60 hover:opacity-100"
-              >
-                {copiedField === box.key ? (
-                  <Check className="h-3 w-3" />
-                ) : (
-                  <Copy className="h-3 w-3" />
-                )}
-              </button>
-            </div>
-            <ul className="max-h-28 space-y-1 overflow-y-auto text-[11px] text-[#25282B]">
-              {box.items.length === 0 ? (
-                <li className="italic opacity-70">None</li>
-              ) : (
-                box.items.map((line) => <li key={line}>• {line}</li>)
-              )}
-            </ul>
+      {/* Compact Layered Requirement Classification Strip */}
+      <section className="overflow-hidden rounded-[14px] border border-[#DFD9CC] bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
+          <div className="flex flex-wrap items-center gap-4 text-xs">
+            <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[#19343A] uppercase">
+              Classification Snapshot
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#2D6B5F]">
+              <span className="h-2 w-2 rounded-full bg-[#2D6B5F]" />
+              {confirmedReqs.length} Confirmed
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#874B1B]">
+              <span className="h-2 w-2 rounded-full bg-[#C98B68]" />
+              {unclearReqs.length} Unclear
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#9E3F3B]">
+              <span className="h-2 w-2 rounded-full bg-[#9E3F3B]" />
+              {missingReqs.length} Missing
+            </span>
           </div>
-        ))}
+          <button
+            type="button"
+            onClick={() =>
+              handleCopySection(
+                'classification-summary',
+                'Requirement Classification Summary',
+                [
+                  `Confirmed (${confirmedReqs.length}):`,
+                  ...confirmedReqs.map((r) => `  - ${r.id}: ${r.title}`),
+                  `Unclear (${unclearReqs.length}):`,
+                  ...unclearReqs.map((r) => `  - ${r.id}: ${r.title}`),
+                  `Missing (${missingReqs.length}):`,
+                  ...missingReqs.map((r) => `  - ${r.id}: ${r.title}`),
+                ].join('\n'),
+              )
+            }
+            className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#D8D0C0] bg-[#FAF8F3] px-2.5 py-1 text-[10.5px] font-semibold text-[#19343A] hover:border-[#C98B68]"
+          >
+            {copiedField === 'classification-summary' ? (
+              <Check className="h-3 w-3 text-[#2D6B5F]" />
+            ) : (
+              <Copy className="h-3 w-3 text-[#C98B68]" />
+            )}
+            Copy summary
+          </button>
+        </div>
+        <div className="flex h-1.5 w-full bg-[#EBE5D9]">
+          <div
+            className="h-full bg-[#2D6B5F] transition-all"
+            style={{
+              width: `${(confirmedReqs.length / Math.max(1, analysis.requirements.length)) * 100}%`,
+            }}
+          />
+          <div
+            className="h-full bg-[#C98B68] transition-all"
+            style={{
+              width: `${(unclearReqs.length / Math.max(1, analysis.requirements.length)) * 100}%`,
+            }}
+          />
+          <div
+            className="h-full bg-[#9E3F3B] transition-all"
+            style={{
+              width: `${(missingReqs.length / Math.max(1, analysis.requirements.length)) * 100}%`,
+            }}
+          />
+        </div>
       </section>
 
       {/* Editable Brief Form with per-section copy */}

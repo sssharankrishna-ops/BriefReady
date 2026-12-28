@@ -238,6 +238,19 @@ export function App() {
     showToast(`${reqId} updated to ${nextStatus}.`);
   };
 
+  const handleEditRequirement = (
+    reqId: string,
+    updates: { title: string; rationale: string },
+  ) => {
+    if (!analysis) return;
+    const nextRequirements = analysis.requirements.map((r) =>
+      r.id === reqId ? { ...r, title: updates.title, rationale: updates.rationale } : r,
+    );
+    setAnalysis({ ...analysis, requirements: nextRequirements });
+    logEvent('edited', `Edited ${reqId}`, updates.title);
+    showToast(`${reqId} updated.`);
+  };
+
   const handleHighlight = (hl: ActiveHighlight) => {
     setActiveHighlight(hl);
     if (!showSourcePanel) setShowSourcePanel(true);
@@ -774,6 +787,11 @@ export function App() {
                       analysis={analysis}
                       onHighlight={handleHighlight}
                       onOverrideStatus={handleOverrideStatus}
+                      onEditRequirement={handleEditRequirement}
+                      onNavigate={(tab) => {
+                        setActiveTab(tab);
+                        window.scrollTo({ top: 0, behavior: 'auto' });
+                      }}
                     />
                   )}
                   {activeTab === 'brief' && (

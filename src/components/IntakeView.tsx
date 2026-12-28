@@ -149,45 +149,60 @@ export function IntakeView({
               inventing assumptions.
             </p>
 
-            {/* Three strict classifications */}
-            <div className="mt-10 space-y-2.5">
-              <p className="font-mono text-[10px] tracking-[0.16em] text-[#8CA6A0] uppercase">
-                Three strict classifications
-              </p>
-              {[
-                {
-                  code: 'REQ-01',
-                  title: 'Confirmed requirement',
-                  desc: 'Explicitly stated in the request with verified verbatim quote.',
-                  bar: 'bg-[#8CA6A0]',
-                },
-                {
-                  code: 'REQ-02',
-                  title: 'Unclear wording',
-                  desc: 'Vague terms like "modern", "simple", or "ASAP" flagged for clarity.',
-                  bar: 'bg-[#C98B68]',
-                },
-                {
-                  code: 'REQ-03',
-                  title: 'Missing decision',
-                  desc: 'Marked "To be confirmed" — never silently assumed as fact.',
-                  bar: 'bg-[#C9645F]',
-                },
-              ].map((item) => (
-                <div
-                  key={item.code}
-                  className="flex items-start gap-3.5 rounded-xl border border-[#2D5058] bg-[#204047]/95 p-3.5"
-                >
-                  <div className={`mt-1 h-9 w-[3px] shrink-0 rounded-full ${item.bar}`} />
-                  <div>
-                    <p className="font-mono text-[10px] tracking-[0.14em] text-[#8CA6A0]">
+            {/* Layered Intelligence Classification Ledger */}
+            <div className="mt-9 overflow-hidden rounded-2xl border border-[#2D5058] bg-[#1D3940]">
+              <div className="flex items-center justify-between border-b border-[#2D5058] bg-[#204047] px-4 py-2.5">
+                <p className="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#8CA6A0] uppercase">
+                  Classification Taxonomy
+                </p>
+                <span className="font-mono text-[9.5px] text-[#C98B68]">L3 Verbatim Guard</span>
+              </div>
+              <div className="divide-y divide-[#284850]">
+                {[
+                  {
+                    code: '01',
+                    tag: 'CONFIRMED',
+                    title: 'Verified source statement',
+                    desc: 'Backed by an exact quote matched character-for-character.',
+                    dot: 'bg-[#8CA6A0]',
+                    pill: 'text-[#8CA6A0] border-[#385E5A] bg-[#224241]',
+                  },
+                  {
+                    code: '02',
+                    tag: 'UNCLEAR',
+                    title: 'Ambiguous wording flagged',
+                    desc: 'Subjective terms like "modern", "simple", or "ASAP" surfaced.',
+                    dot: 'bg-[#C98B68]',
+                    pill: 'text-[#E3B496] border-[#664B3C] bg-[#3B3330]',
+                  },
+                  {
+                    code: '03',
+                    tag: 'MISSING',
+                    title: 'Unresolved decision gap',
+                    desc: 'Kept as "To be confirmed" — never silently invented.',
+                    dot: 'bg-[#C9645F]',
+                    pill: 'text-[#EAA5A1] border-[#643A3A] bg-[#3A2B2E]',
+                  },
+                ].map((item) => (
+                  <div key={item.code} className="flex items-start gap-3.5 px-4 py-3.5">
+                    <span className="mt-0.5 font-mono text-[11px] font-semibold text-[#6F8E94]">
                       {item.code}
-                    </p>
-                    <p className="text-sm font-semibold text-[#FAF8F3]">{item.title}</p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-[#C8D7D3]">{item.desc}</p>
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-[9.5px] font-semibold tracking-[0.08em] ${item.pill}`}
+                        >
+                          <span className={`h-1.5 w-1.5 rounded-full ${item.dot}`} />
+                          {item.tag}
+                        </span>
+                        <p className="text-[13px] font-semibold text-[#FAF8F3]">{item.title}</p>
+                      </div>
+                      <p className="mt-1 text-xs leading-relaxed text-[#C8D7D3]">{item.desc}</p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
 
