@@ -524,7 +524,7 @@ export function App() {
             </span>
           </div>
           <p className="mt-1 font-mono text-[10px] tracking-[0.12em] text-[#8CA6A0] uppercase">
-            Team CodeCaines
+            BriefReady Platform
           </p>
         </div>
       </aside>

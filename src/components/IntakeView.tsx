@@ -134,7 +134,7 @@ export function IntakeView({
                 <div className="mt-2 h-[2px] w-14 bg-[#C98B68]" />
               </div>
               <span className="rounded-full border border-[#30555E] bg-[#204047] px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-[#8CA6A0] uppercase">
-                CodeCaines
+                AI Workspace
               </span>
             </div>
 

@@ -79,7 +79,7 @@ export function DashboardHome({
             Requirement Intelligence Workspace
           </p>
           <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#FAF8F3] sm:text-3xl">
-            {getGreeting()}, CodeCaines
+            {getGreeting()}
           </h1>
           <p className="mt-1.5 text-sm leading-relaxed text-[#C8D7D3]">
             Turn complex client requests into clear, evidence-backed project specifications —
