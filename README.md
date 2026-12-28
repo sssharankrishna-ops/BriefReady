@@ -6,6 +6,14 @@
 
 ---
 
+## Live Product Screenshots
+
+![BriefReady Overview — 5 KPI tiles & side-by-side Original Request (Verbatim)](docs/screenshots/overview-desktop.png)
+
+![BriefReady Evidence Explorer — Live Hybrid AI (Gemini) with clickable verbatim quotes](docs/screenshots/evidence-hybrid-ai.png)
+
+---
+
 ## Brand & Design System
 
 | Token | Hex | Usage |
