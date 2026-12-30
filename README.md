@@ -1,5 +1,7 @@
 # BriefReady — Transforming Complexity into Clarity
 
+> **Live App:** **https://briefready-i8xk.onrender.com** &nbsp;·&nbsp; **Health Check:** [https://briefready-i8xk.onrender.com/api/health](https://briefready-i8xk.onrender.com/api/health)
+>
 > **Team CodeCaines** · Sharan Krishna SS · R Mohammed Aariz Dhayan · A R Mohamed Arshad · A Arya
 >
 > An evidence-backed AI requirement intelligence platform that transforms unstructured client requests into structured, editable, sign-off-ready project briefs — **without fabricating assumptions as facts**.
